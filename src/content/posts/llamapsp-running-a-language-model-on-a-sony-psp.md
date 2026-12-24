@@ -6,13 +6,13 @@ heroImage: '../../assets/posts/llamapsp-running-a-language-model-on-a-sony-psp.p
 category: 'Projects'
 ---
 
-It's Christmas Eve, and I spent the morning getting a language model to run on a Sony PSP. The result is [LlamaPSP](https://github.com/emiliodallatorre/LlamaPSP): you ask a question, and the console answers at about 4 tokens per second, with no network involved.
+It's Christmas Eve, and I decided to use some of this very rare free time to indulge in unprecedented levels of nerdism: accelerating a tiny LLM on a Sony PSP, using its Vector Floating Point Unit (VFPU).
+
+I came up with [LlamaPSP](https://github.com/emiliodallatorre/LlamaPSP): you ask a question, and the console answers at about 4 tokens per second, with no network involved. You can see and hear it running in [the video I posted on LinkedIn](https://www.linkedin.com/posts/emiliodallatorre_its-christmas-eve-and-i-decided-to-use-ugcPost-7541829136009580545-vv6Q/).
 
 ![LlamaPSP answering a question, with the likeliest next words on the right](../../assets/posts/llamapsp-running-a-language-model-on-a-sony-psp.png)
 
 _LlamaPSP answering a question, with the likeliest next words on the right_
-
-I built it together with [Claude Code](https://claude.com/claude-code), testing it on a real PSP along the way.
 
 ## Fitting the model in 64 MB
 
@@ -22,7 +22,7 @@ The engine that runs it is written in C99, without any machine learning library.
 
 ## Using the VFPU
 
-The PSP came out in 2004, and nothing in it was designed for neural networks. It does have the VFPU, though, a vector unit that games use to multiply 4x4 matrices by vectors when they move their 3D models. A language model spends nearly all its time on the same operation, just with much bigger matrices, so LlamaPSP cuts them into 4x4 blocks and processes them with VFPU assembly.
+The PSP came out in 2004, and nothing in it was designed for neural networks. It does have the VFPU, though, a vector unit made for 3D games. It's good at multiplying matrices, and that's most of what a language model does. The model's matrices are just much bigger than the 4x4 ones used in games, so LlamaPSP cuts them into 4x4 blocks and processes them with VFPU assembly.
 
 ## Watching it think
 
@@ -39,6 +39,6 @@ You can also pause it, take words back and force it to say a different one, then
 
 You need a PSP with 64 MB of RAM (a 2000, 3000, Go or Street) running custom firmware. Download `LlamaPSP.zip` from the [latest release](https://github.com/emiliodallatorre/LlamaPSP/releases/latest), copy the `LlamaPSP` folder to `/PSP/GAME/` on the Memory Stick and start it from the Game menu.
 
-The model is tiny and wrong about most things, so don't believe what it says. The code is [available on GitHub](https://github.com/emiliodallatorre/LlamaPSP), and the README goes into more detail on the model and the VFPU.
+It's wrong about most things, so don't believe what it says. The code is [available on GitHub](https://github.com/emiliodallatorre/LlamaPSP), and the README goes into more detail on the model and the VFPU.
 
 Merry Christmas!
