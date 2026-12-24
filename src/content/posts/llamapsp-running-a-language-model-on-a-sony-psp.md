@@ -2,17 +2,15 @@
 title: 'LlamaPSP: running a language model on a Sony PSP'
 description: 'A Christmas Eve project: a 30-million-parameter Llama model running entirely on a Sony PSP, with an interface that shows what the model is thinking.'
 pubDate: '2026-12-24'
-heroImage: '../../assets/posts/llamapsp-running-a-language-model-on-a-sony-psp.png'
+heroImage: '../../assets/posts/llamapsp-running-a-language-model-on-a-sony-psp.jpg'
 category: 'Projects'
 ---
 
 It's Christmas Eve, and I decided to use some of this very rare free time to indulge in unprecedented levels of nerdism: accelerating a tiny LLM on a Sony PSP, using its Vector Floating Point Unit (VFPU).
 
-I came up with [LlamaPSP](https://github.com/emiliodallatorre/LlamaPSP): you ask a question, and the console answers at about 4 tokens per second, with no network involved. You can see and hear it running in [the video I posted on LinkedIn](https://www.linkedin.com/posts/emiliodallatorre_its-christmas-eve-and-i-decided-to-use-ugcPost-7541829136009580545-vv6Q/).
+I came up with [LlamaPSP](https://github.com/emiliodallatorre/LlamaPSP): you ask a question, and the console answers at about 4 tokens per second, with no network involved. Every word in this video is generated on the PSP:
 
-![LlamaPSP answering a question, with the likeliest next words on the right](../../assets/posts/llamapsp-running-a-language-model-on-a-sony-psp.png)
-
-_LlamaPSP answering a question, with the likeliest next words on the right_
+<video src="/videos/llamapsp-running-a-language-model-on-a-sony-psp.mp4" poster="/videos/llamapsp-running-a-language-model-on-a-sony-psp.jpg" width="1280" height="720" controls playsinline preload="metadata" aria-label="LlamaPSP answering a question on a Sony PSP, with a chirp for every letter"></video>
 
 ## Fitting the model in 64 MB
 
